@@ -43,3 +43,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
   .m-code-wrap canvas { width: min(100%, 230px); }
   .m-panel, .m-preview { padding: 14px; }
 }
+
+/* أزرار وأساس الصفحة — نفس نمط بقية تطبيقات نَوى */
+.k-main { flex: 1 0 auto; width: 100%; }
+.m-main { flex: 1 0 auto; width: 100%; }
+.k-primary, .k-secondary, .k-ghost { font: inherit; border-radius: 999px; padding: 10px 16px; min-height: 42px; cursor: pointer; border: 1px solid transparent; }
+.k-primary { background: var(--accent); color: var(--on-accent, #fff); font-weight: 600; }
+.k-secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+.k-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+#cPhone, #cEmail { text-align: start; unicode-bidi: plaintext; }
