@@ -1,0 +1,15 @@
+{
+  "name": "مُربَّع — رموز QR بدون إنترنت",
+  "short_name": "مُربَّع",
+  "description": "حوّل أي نص أو رابط أو شبكة واي فاي أو جهة اتصال إلى رمز QR ونزّله صورة. يعمل بدون إنترنت وبدون حساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1f5f8b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
