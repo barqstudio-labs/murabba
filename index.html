@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مُربَّع — مولّد رموز QR عربي يعمل بدون إنترنت</title>
+  <meta name="description" content="حوّل أي نص أو رابط أو شبكة واي فاي أو جهة اتصال إلى رمز QR، ونزّله صورة PNG أو SVG. يعمل بدون إنترنت وبدون حساب، وكل حاجة على جهازك.">
+  <meta name="theme-color" content="#1f5f8b">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="murabba.css">
+  <script src="nawa.js" defer></script>
+</head>
+<body>
+  <header class="k-top">
+    <div class="k-brand">
+      <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+        <rect width="512" height="512" rx="112" fill="currentColor"/>
+        <g fill="#f5f1ea">
+          <rect x="104" y="104" width="96" height="96" rx="12"/>
+          <rect x="312" y="104" width="96" height="96" rx="12"/>
+          <rect x="104" y="312" width="96" height="96" rx="12"/>
+          <rect x="248" y="248" width="40" height="40" rx="6"/>
+          <rect x="312" y="312" width="40" height="40" rx="6"/>
+          <rect x="368" y="368" width="40" height="40" rx="6"/>
+          <rect x="248" y="368" width="40" height="40" rx="6"/>
+          <rect x="368" y="248" width="40" height="40" rx="6"/>
+        </g>
+      </svg>
+      <div class="k-brand-text">
+        <b>مُربَّع</b>
+        <small>رموز QR تعمل بدون إنترنت</small>
+      </div>
+    </div>
+    <button class="m-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر" title="المظهر">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <main class="k-main m-main">
+    <div class="m-grid">
+      <section class="m-panel">
+        <div class="m-tabs" role="tablist" aria-label="نوع المحتوى">
+          <button role="tab" type="button" aria-selected="true" data-mode="text">نص أو رابط</button>
+          <button role="tab" type="button" aria-selected="false" data-mode="wifi">واي فاي</button>
+          <button role="tab" type="button" aria-selected="false" data-mode="contact">جهة اتصال</button>
+        </div>
+
+        <div class="m-fields" data-panel="text">
+          <label class="m-label" for="tText">النص أو الرابط</label>
+          <textarea class="m-input m-textarea" id="tText" rows="4" placeholder="اكتب نص أو الصق رابط..." maxlength="1200"></textarea>
+        </div>
+
+        <div class="m-fields" data-panel="wifi" hidden>
+          <label class="m-label" for="wSsid">اسم الشبكة</label>
+          <input class="m-input" id="wSsid" autocomplete="off" maxlength="64">
+          <label class="m-label" for="wPass">كلمة السر</label>
+          <input class="m-input" id="wPass" autocomplete="off" maxlength="64">
+          <label class="m-label" for="wEnc">التشفير</label>
+          <select class="m-input" id="wEnc">
+            <option value="WPA">WPA / WPA2</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">بدون كلمة سر</option>
+          </select>
+          <label class="m-check"><input type="checkbox" id="wHidden"> شبكة مخفية</label>
+        </div>
+
+        <div class="m-fields" data-panel="contact" hidden>
+          <label class="m-label" for="cName">الاسم</label>
+          <input class="m-input" id="cName" autocomplete="off" maxlength="80">
+          <label class="m-label" for="cPhone">الهاتف</label>
+          <input class="m-input" id="cPhone" autocomplete="off" maxlength="40" inputmode="tel">
+          <label class="m-label" for="cEmail">البريد</label>
+          <input class="m-input" id="cEmail" autocomplete="off" maxlength="80" inputmode="email">
+        </div>
+
+        <div class="m-row">
+          <label class="m-label" for="ec">درجة التصحيح</label>
+          <select class="m-input m-select" id="ec">
+            <option value="M">متوسطة (موصى بها)</option>
+            <option value="L">منخفضة (رمز أصغر)</option>
+            <option value="Q">عالية</option>
+            <option value="H">قصوى (لو الرمز هيتطبع)</option>
+          </select>
+        </div>
+
+        <p class="m-note" id="mNote" hidden></p>
+      </section>
+
+      <section class="m-preview">
+        <div class="m-code-wrap">
+          <canvas id="qrCanvas" width="512" height="512" aria-label="رمز QR"></canvas>
+        </div>
+        <div class="m-actions">
+          <button class="k-primary" type="button" id="dlPng">تنزيل PNG</button>
+          <button class="k-secondary" type="button" id="dlSvg">تنزيل SVG</button>
+        </div>
+        <p class="m-hint" id="mHint">الرمز بيتحدّث وأنت بتكتب. مفيش إنترنت ومفيش رفع لأي مكان.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="k-footer">مُربَّع — يعمل بدون إنترنت. كل حاجة على جهازك. مبني على مكتبة qrcode-generator (MIT).</footer>
+
+  <script src="qrcode.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
