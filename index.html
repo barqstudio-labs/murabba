@@ -14,6 +14,10 @@
   <script src="nawa.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  </svg>
   <header class="k-top">
     <div class="k-brand">
       <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
@@ -34,8 +38,8 @@
         <small>رموز QR تعمل بدون إنترنت</small>
       </div>
     </div>
-    <button class="m-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="تبديل المظهر" title="المظهر">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+    <button class="m-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي" title="المظهر">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
     </button>
   </header>
 
