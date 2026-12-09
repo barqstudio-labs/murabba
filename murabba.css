@@ -52,3 +52,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .k-secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
 .k-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 #cPhone, #cEmail { text-align: start; unicode-bidi: plaintext; }
+
+/* --ink-soft كان غير معرّف، فالنص الخافت كان بياخد #6c6459 في الوضع الليلي كمان (تباين ٢٫٩:١). */
+:root { --ink-soft: #6c6459; }
+[data-theme="dark"] { --ink-soft: #a99f91; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --ink-soft: #a99f91; } }
