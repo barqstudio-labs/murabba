@@ -1,0 +1,15 @@
+مُربَّع — إعادة تسمية وتغليف عربي لمكتبة مفتوحة المصدر
+=======================================================
+
+المكتبة الأصلية:
+  QR Code Generator for JavaScript
+  Copyright (c) 2009 Kazuhiko Arase
+  https://github.com/kazuhikoarase/qrcode-generator
+  الرخصة: MIT (نسخة كاملة في ملف LICENSE)
+
+التغييرات في هذا المشروع:
+- ملف qrcode.js مضمّن كما هو من الحزمة qrcode-generator@1.4.4 (MIT) بدون تعديل في كوده.
+- واجهة عربية RTL جديدة بالكامل (index.html، murabba.css) فوق نظام تصميم «نَوى».
+- منطق التطبيق في app.js جديد: تبويبات (نص/واي فاي/جهة اتصال)، توليد QR على canvas، تنزيل PNG وSVG، حفظ آخر مدخلات في localStorage.
+- إضافة PWA: manifest.webmanifest، icon.svg، وعامل خدمة sw.js بكاش murabba-*.
+- كل الحقوق محفوظة لأصحابها. كود الواجهة © مُربَّع contributors.
