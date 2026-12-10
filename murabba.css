@@ -57,3 +57,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 :root { --ink-soft: #6c6459; }
 [data-theme="dark"] { --ink-soft: #a99f91; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --ink-soft: #a99f91; } }
+
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — مربّع ---------- */
+:root { --header-h: 52px; }
+.k-top { min-height: var(--header-h); padding-top: 4px; padding-bottom: 4px; }
+.k-top .k-brand-text b, .k-top .brand-name { font-size: 17px; }
+.k-top .k-mark, .k-top .brand-mark { width: 32px; height: 32px; }
+.m-panel, .m-preview { border-radius: var(--r-lg); padding: var(--s-4); }
