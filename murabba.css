@@ -64,3 +64,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .k-top .k-brand-text b, .k-top .brand-name { font-size: 17px; }
 .k-top .k-mark, .k-top .brand-mark { width: 32px; height: 32px; }
 .m-panel, .m-preview { border-radius: var(--r-lg); padding: var(--s-4); }
+
+/* تصحيح: شعار التطبيقات k-* عنصر <svg class="k-logo"> مش .brand-mark */
+.k-top .k-logo, .k-brand svg, .k-top .k-brand svg { width: 32px; height: 32px; }
